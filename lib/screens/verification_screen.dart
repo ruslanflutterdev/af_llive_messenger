@@ -18,7 +18,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
     if (input == correctUsername) {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => ChatScreen()),
+        MaterialPageRoute(builder: (context) => ChatScreen(username: input)),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(

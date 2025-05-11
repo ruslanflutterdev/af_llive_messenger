@@ -12,11 +12,21 @@ class MessageModel {
   });
 
   factory MessageModel.fromJson(Map<String, dynamic> json) {
+    final dateTimeString = json['datetime'];
+    DateTime? localDateTime;
+    if (dateTimeString != null) {
+      try {
+        localDateTime = DateTime.parse(dateTimeString).toLocal();
+      } catch (e) {
+        print('Ошибка при парсинге даты: $e, строка: $dateTimeString');
+        localDateTime = null;
+      }
+    }
     return MessageModel(
       id: json['_id'] ?? '',
       message: json['message'] ?? '',
       author: json['author'] ?? '',
-      datetime: DateTime.tryParse(json['datetime'] ?? ''),
+      datetime: localDateTime,
     );
   }
 
