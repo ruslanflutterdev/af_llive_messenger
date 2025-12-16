@@ -1,16 +1,48 @@
-# af_llive_messenger
+# 💬 AF Live Messenger
 
-A new Flutter project.
+**AF Live Messenger** — это мобильное приложение для обмена сообщениями в реальном времени, разработанное на Flutter. Приложение обеспечивает мгновенную синхронизацию сообщений между пользователями, используя облачную базу данных Firebase Firestore.
 
-## Getting Started
+## ✨ Основные возможности
 
-This project is a starting point for a Flutter application.
+* **⚡ Обмен сообщениями в реальном времени**: Мгновенная отправка и получение сообщений благодаря интеграции с Firebase Cloud Firestore.
+* **👤 Идентификация пользователей**: 
+    * Вход по имени пользователя (никнейму).
+    * Генерация уникального ID устройства (с использованием `device_info_plus` и `crypto`) для идентификации сессии.
+* **📱 Удобный интерфейс чата**:
+    * Отображение сообщений в виде "пузырей" (Bubbles) с использованием пакета `bubble`.
+    * Группировка сообщений по датам (с помощью `grouped_list`).
+    * Разделение сообщений на "свои" и "чужие".
+* **💾 Локальное хранение**: Сохранение данных пользователя (никнейма) на устройстве через `shared_preferences`, чтобы не вводить их при каждом входе.
 
-A few resources to get you started if this is your first Flutter project:
+## 🛠 Технологический стек
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+* **Фреймворк**: [Flutter](https://flutter.dev/) (Dart)
+* **Бэкенд & База данных**: [Firebase Cloud Firestore](https://firebase.google.com/docs/firestore)
+* **Ядро Firebase**: `firebase_core`
+* **Утилиты**:
+    * `intl` — форматирование дат и времени.
+    * `device_info_plus` — получение информации об устройстве.
+    * `shared_preferences` — локальное хранение настроек.
+    * `crypto` — хеширование данных.
+* **UI Компоненты**:
+    * `bubble` — стилизованные облачка сообщений.
+    * `grouped_list` — списки с группировкой элементов.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 📂 Структура проекта
+
+Проект следует принципам чистой архитектуры и разделен на слои:
+
+```text
+lib/
+├── models/           # Модели данных
+│   └── message_model.dart # Модель сообщения (текст, дата, отправитель)
+├── repository/       # Логика работы с данными
+│   └── message_repository.dart # Методы для отправки и получения сообщений из Firebase
+├── screens/          # Экраны приложения
+│   ├── chat_screen.dart        # Основной экран чата
+│   └── verification_screen.dart # Экран ввода никнейма/входа
+├── widgets/          # Переиспользуемые UI компоненты
+│   ├── message_bubble.dart     # Виджет одного сообщения
+│   ├── message_input.dart      # Поле ввода сообщения
+│   └── username_input.dart     # Поле ввода никнейма
+└── main.dart         # Точка входа и инициализация Firebase
